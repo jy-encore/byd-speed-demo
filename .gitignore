@@ -9,3 +9,5 @@ work/
 *.rtf
 *.keystore
 *.idsig
+
+outputs/

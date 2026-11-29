@@ -11,7 +11,7 @@
 
 ## 安装与使用
 
-1. 下载仓库中的 [byd-speed-demo.apk](outputs/byd-speed-demo.apk)，传入车机安装。
+1. 从 [GitHub Releases](https://github.com/jy-encore/byd-speed-demo/releases) 下载 `byd-speed-demo.apk`，传入车机安装。
 2. 打开应用，点击“连接并读取”，首次连接时允许系统 ADB 授权。
 3. 默认自动寻找系统车速 SDK；读取成功后显示数值。失败或超过 3 秒没有更新时显示 `—`。
 4. 需要排查时使用“导出日志”。切到后台、停止或导出日志会结束当前连接；单次读取上限为 30 分钟。
@@ -124,7 +124,7 @@ Windows PowerShell：
 .\build.ps1 -SdkPath 'E:\AndroidSDK' -JdkPath 'C:\Program Files\Java\jdk-21.0.10'
 ```
 
-输出为 `outputs/byd-speed-demo.apk` 和 SHA-256 文件。首次构建会生成 `work/demo-signing.jks` 调试签名密钥；密钥不随仓库分发。自行构建的 APK 与仓库 APK 签名通常不同，不能直接覆盖已有安装。同一密钥应保留用于后续更新。
+输出为 `outputs/byd-speed-demo.apk` 和 SHA-256 文件。首次构建会生成 `work/demo-signing.jks` 调试签名密钥；密钥不随仓库分发。自行构建的 APK 与 Release APK 签名通常不同，不能直接覆盖已有安装。同一密钥应保留用于后续更新。
 
 测试覆盖解码、无效值、RSA 签名及公钥序列化、模拟 ADB 授权、分包 UTF-8、TLS 提示和取消连接；不替代车机 SDK 实测。Android Studio 工程文件也在仓库中，Gradle 构建需自行配置与 AGP `9.5.0` 匹配的 Gradle 环境。
 
